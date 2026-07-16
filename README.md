@@ -1,15 +1,6 @@
-# OpenTUI Shader-Filled Glyphs
+# OpenTUI ASCII Concept
 
-A small proof of concept that fills six adjacent `█` characters with a real WGSL Perlin-noise shader.
-
-The rendering pipeline is:
-
-```text
-6 full-block masks -> WebGPU compute shader -> transparent RGBA -> Kitty graphics placement
-                                      OpenTUI -> layout, labels, and keyboard input
-```
-
-The output image is exactly six terminal cells wide and one cell high. Each full-block mask occupies one complete monospace cell, and the noise field flows continuously across all six blocks.
+A centered ASCII wordmark rendered over static, clamped Perlin ASCII noise on pure black. Ten multicolor fBm blocks, ranging from `6x3` to `10x6` cells, are randomly placed around the wordmark and composited at pixel resolution with the Kitty graphics protocol.
 
 ## Run
 
@@ -20,6 +11,6 @@ bun install
 bun start
 ```
 
-Run it directly in Kitty, not through tmux. Press `Space` to pause, `R` to reset, and `Q` or `Ctrl+C` to quit.
+Press `Ctrl+C` to quit.
 
-OpenTUI normally discovers the terminal's pixel resolution. If that query is unavailable, override the `10x20` fallback cell size with `CELL_PIXEL_WIDTH` and `CELL_PIXEL_HEIGHT`.
+Run directly in Kitty rather than through tmux. If terminal pixel-size detection is unavailable, set `CELL_PIXEL_WIDTH` and `CELL_PIXEL_HEIGHT`.
